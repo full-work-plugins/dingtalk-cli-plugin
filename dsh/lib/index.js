@@ -30,7 +30,7 @@ const COMMANDS_DIR = join(REPO_ROOT, 'commands')
 const DATA_DIR = process.env.DSH_PLUGIN_DATA || join(homedir(), '.dsh', 'plugin-data', 'dingtalk-cli')
 
 const PROVIDER = 'dingtalk-cli'
-const SOURCE = 'agent-plugin:1panel'
+const SOURCE = 'agent-plugin:dingtalk-cli'
 const RANK = 600 // BUNDLED_SKILL_RANK from @deepseek-ai/dsh-skill
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 

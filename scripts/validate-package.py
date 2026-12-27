@@ -3,6 +3,7 @@
 import json
 import pathlib
 import re
+import shlex
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 core = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))
@@ -25,6 +26,14 @@ for suffix in ('setup', 'use'):
     text = (ROOT / 'skills' / skill / 'SKILL.md').read_text(encoding='utf-8')
     assert re.search(rf'^name: {re.escape(skill)}$', text, re.M), skill
     assert len(text.splitlines()) < 500
+    if suffix == 'use':
+        examples = [shlex.split(line.strip()) for line in text.splitlines()
+                    if line.strip().startswith('dws todo ') and '--help' not in line]
+        query = ['dws', 'todo', 'task', 'list', '--page', '1', '--size', '5',
+                 '--status', 'false', '--role-types', 'executor', '--format', 'json']
+        assert query + ['--dry-run', '--mock'] in examples, '缺少未完成待办的本地参数预检'
+        assert query in examples, '缺少仅查询本人负责的前五条未完成待办示例'
+        assert all(args[:3] != ['dws', 'todo', 'list'] for args in examples), '待办列表应使用 task 子命令'
 notice = (ROOT / 'THIRD-PARTY-NOTICES.md').read_text(encoding='utf-8')
 assert 'zai-org/zcode-plugins' in notice and '0cc58d6' in notice
 source = json.loads((ROOT / 'zcode.lock.json').read_text(encoding='utf-8'))

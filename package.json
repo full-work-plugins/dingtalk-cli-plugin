@@ -1,7 +1,7 @@
 {
   "name": "dingtalk-cli",
   "description": "Use the local DingTalk Workspace CLI for messages, docs, tables, calendars, and tasks.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "main": "./dsh/lib/index.js",
